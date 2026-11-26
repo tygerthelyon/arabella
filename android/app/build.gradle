@@ -24,8 +24,8 @@ def twaManifest = [
     applicationId: 'io.github.tygerthelyon.buzzdrill',
     hostName: 'buzzdrill.qbdrill.workers.dev', // The domain being opened in the TWA.
     launchUrl: '/', // The start path for the TWA. Must be relative to the domain.
-    name: 'Buzz Drill', // The application name.
-    launcherName: 'Buzz Drill', // The name shown on the Android Launcher.
+    name: 'Arabella', // The application name.
+    launcherName: 'Arabella', // The name shown on the Android Launcher.
     themeColor: '#00274C', // The color used for the status bar.
     themeColorDark: '#121418', // The color used for the dark status bar.
     navigationColor: '#121418', // The color used for the navigation bar.
@@ -57,7 +57,7 @@ android {
         applicationId "io.github.tygerthelyon.buzzdrill"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 1
+        versionCode 2
         versionName "1.0.0"
 
         // The name for the application
