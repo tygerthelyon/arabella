@@ -12,7 +12,8 @@
 #
 #   powershell -ExecutionPolicy Bypass -File build-apk.ps1     -> ..\dist\BuzzDrill.apk
 $ErrorActionPreference = "Stop"
-$keyDir = Join-Path $env:USERPROFILE "OneDrive\Buzz Drill signing key"
+$keyDir = Join-Path $env:USERPROFILE "OneDrive\QB backups\Buzz Drill signing key"
+if (-not (Test-Path $keyDir)) { $keyDir = Join-Path $env:USERPROFILE "OneDrive\Buzz Drill signing key" }
 $readme = Join-Path $keyDir "README - keep this.txt"
 if (-not (Test-Path $readme)) { throw "Signing key folder not found: $keyDir" }
 $env:KSPW = ((Get-Content $readme | Select-String "^Password").ToString() -split ":\s*", 2)[1].Trim()
