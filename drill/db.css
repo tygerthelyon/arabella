@@ -1,0 +1,1161 @@
+/* Arabella Database mode — scoped strictly to #view-db and .db-*
+ * Inherits Arabella's "moderator's pack on a desk" tokens (--paper, --card, --ink, --rule, --accent, --serif, --sans, --mono).
+ */
+:root {
+  --db-clue-line: #157a55;
+  --db-clue-bg: rgba(21, 122, 85, 0.14);
+  --db-clue-hover-bg: rgba(21, 122, 85, 0.24);
+  --db-clue-focus-bg: rgba(21, 122, 85, 0.32);
+  --db-qmark-bg: rgba(245, 189, 26, 0.34);
+  --db-accent-soft: rgba(0, 39, 76, 0.08);
+  --db-accent-line: rgba(0, 39, 76, 0.35);
+  --db-subtle-hover: rgba(21, 24, 29, 0.035);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --db-clue-line: #34d399;
+    --db-clue-bg: rgba(52, 211, 153, 0.17);
+    --db-clue-hover-bg: rgba(52, 211, 153, 0.27);
+    --db-clue-focus-bg: rgba(52, 211, 153, 0.38);
+    --db-qmark-bg: rgba(242, 181, 46, 0.28);
+    --db-accent-soft: rgba(157, 185, 213, 0.12);
+    --db-accent-line: rgba(157, 185, 213, 0.45);
+    --db-subtle-hover: rgba(236, 238, 241, 0.045);
+  }
+}
+:root[data-theme="dark"] {
+  --db-clue-line: #34d399;
+  --db-clue-bg: rgba(52, 211, 153, 0.17);
+  --db-clue-hover-bg: rgba(52, 211, 153, 0.27);
+  --db-clue-focus-bg: rgba(52, 211, 153, 0.38);
+  --db-qmark-bg: rgba(242, 181, 46, 0.28);
+  --db-accent-soft: rgba(157, 185, 213, 0.12);
+  --db-accent-line: rgba(157, 185, 213, 0.45);
+  --db-subtle-hover: rgba(236, 238, 241, 0.045);
+}
+
+#view-db .db-search-wrap,
+#view-db .db-sets-wrap,
+#view-db .db-reader-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+#view-db .db-mono-dim {
+  font: 0.78rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+/* ---------- Search bar & filter strip ---------- */
+#view-db .db-search-panel {
+  padding: 16px 18px;
+  gap: 12px;
+}
+
+#view-db .db-searchbar {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  width: 100%;
+}
+
+#view-db .db-input-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+}
+
+#view-db .db-qinput {
+  width: 100%;
+  max-width: none;
+  padding: 9px 13px;
+  font-size: 0.98rem;
+  background: var(--paper);
+}
+
+#view-db .db-go-btn {
+  padding: 8px 18px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+#view-db .db-mob-flt-btn {
+  display: none;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+#view-db .db-rx-err {
+  font: 0.82rem var(--mono);
+  color: var(--bad);
+  background: var(--bad-soft);
+  border: 1px solid var(--bad);
+  border-radius: 7px;
+  padding: 7px 11px;
+}
+
+#view-db .db-filter-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#view-db .db-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+#view-db .db-fgroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#view-db .seg button {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 10px;
+}
+
+#view-db .db-cat-sel {
+  max-width: 210px;
+  font-size: 0.85rem;
+  padding: 5px 9px;
+}
+
+#view-db .db-yr-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#view-db .db-yr-in {
+  width: 86px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  padding: 5px 8px;
+}
+
+#view-db .db-yr-dash {
+  color: var(--ink-3);
+  font-size: 0.82rem;
+}
+
+#view-db .db-set-in {
+  flex: 1 1 160px;
+  min-width: 140px;
+  max-width: 240px;
+  font-size: 0.85rem;
+  padding: 5px 9px;
+}
+
+#view-db .db-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+#view-db .db-chk {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  gap: 5px;
+}
+
+#view-db .db-guide-btn {
+  padding: 4px 9px;
+  font-size: 0.78rem;
+}
+
+#view-db .db-src-toggle {
+  margin-left: auto;
+}
+
+/* Difficulty picker popover */
+#view-db .db-diff-pick {
+  position: relative;
+}
+#view-db .db-diff-pick > summary {
+  list-style: none;
+  font-size: 0.82rem;
+  padding: 5px 10px;
+}
+#view-db .db-diff-pick > summary::-webkit-details-marker {
+  display: none;
+}
+#view-db .db-diff-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 40;
+  width: min(268px, calc(100vw - 32px));
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+#view-db .db-reader-bar { position: sticky; top: 8px; z-index: 15; }
+#view-db .db-reader-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; }
+#view-db .db-reader-wrap.is-hide-ans .db-ans-row:not(.is-revealed) .db-ans-btn,
+#view-db .db-reader-wrap.is-hide-ans .db-bo-ans:not(.is-revealed) .db-ans-btn {
+  filter: blur(6px);
+  transition: filter 0.15s ease;
+}
+#view-db .db-reader-wrap.is-hide-ans .db-ans-row:not(.is-revealed):hover .db-ans-btn,
+#view-db .db-reader-wrap.is-hide-ans .db-bo-ans:not(.is-revealed):hover .db-ans-btn {
+  filter: blur(0);
+}
+#view-db .db-diff-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+#view-db .db-diff-preset {
+  padding: 3px 8px;
+  font-size: 0.76rem;
+}
+#view-db .db-diff-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+#view-db .db-diff-item {
+  font: 0.8rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  padding: 3px 0;
+}
+#view-db .db-diff-all {
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--ink);
+  padding-bottom: 7px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- Regex cheat sheet ---------- */
+#view-db .db-rx-guide {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#view-db .db-rx-guide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#view-db .db-rx-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#view-db .db-rx-row {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px solid var(--rule);
+}
+#view-db .db-rx-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+#view-db .db-rx-pat {
+  font: 600 0.82rem var(--mono);
+  color: var(--ink);
+}
+#view-db .db-rx-desc {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+#view-db .db-rx-try {
+  padding: 3px 8px;
+  font-size: 0.76rem;
+}
+#view-db .db-rx-try code {
+  font: 0.76rem var(--mono);
+  color: var(--accent);
+}
+
+/* ---------- Smart Top Panel: Stock Clues Card & Top Answers Tally ---------- */
+#view-db .db-stock-card {
+  padding: 16px 18px;
+  gap: 12px;
+  border-left: 3px solid var(--accent);
+}
+#view-db .db-stock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#view-db .db-stock-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#view-db .db-stock-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#view-db .db-stock-cat {
+  font: 0.76rem var(--mono);
+  color: var(--ink-3);
+}
+#view-db .db-stock-name {
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+#view-db .db-stock-meta {
+  font-variant-numeric: tabular-nums;
+}
+#view-db .db-stock-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#view-db .db-icon-btn {
+  padding: 4px 9px;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+#view-db .db-split-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#view-db .db-split-chip {
+  padding: 3px 10px;
+  font-size: 0.8rem;
+}
+
+#view-db .db-stock-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Compact 2-col clue grid */
+#view-db .db-clue-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#view-db .db-clue-cell,
+#view-db .db-clue-row {
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 7px 10px;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--sans);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+  min-width: 0;
+}
+#view-db .db-clue-cell:hover,
+#view-db .db-clue-row:hover {
+  border-color: var(--accent);
+  background: var(--card);
+}
+#view-db .db-clue-cell.is-active,
+#view-db .db-clue-row.is-active {
+  border-color: var(--accent);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+#view-db .db-clue-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#view-db .db-clue-text {
+  font-family: var(--serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  min-width: 0;
+  word-break: break-word;
+}
+#view-db .db-clue-text em {
+  font-style: italic;
+}
+
+#view-db .db-clue-stats {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  font: 0.74rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+#view-db .db-clue-num {
+  color: var(--ink-2);
+}
+
+#view-db .db-pos {
+  font: 600 0.7rem var(--sans);
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+#view-db .db-pos.is-power {
+  color: var(--accent);
+  border-color: var(--db-clue-line);
+}
+#view-db .db-pos.is-give {
+  color: var(--ink-2);
+}
+
+#view-db .db-dot {
+  font: 600 0.72rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+#view-db .db-clue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#view-db .db-clue-ex {
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+#view-db .db-clue-var {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+#view-db .db-pyr-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+#view-db .db-pyr-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 2px 2px 3px;
+  border-bottom: 1px solid var(--rule);
+}
+
+#view-db .db-stock-more-row {
+  display: flex;
+  justify-content: flex-end;
+}
+#view-db .db-link-btn {
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  color: var(--accent);
+  font: 600 0.84rem var(--sans);
+  cursor: pointer;
+}
+#view-db .db-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Foils */
+#view-db .db-foils {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+#view-db .db-foil-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#view-db .db-foil-btn {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 5px 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font: 0.84rem var(--sans);
+}
+#view-db .db-foil-btn:hover {
+  border-color: var(--accent);
+  background: var(--card);
+}
+#view-db .db-foil-name {
+  font-weight: 600;
+}
+#view-db .db-foil-n {
+  font: 0.74rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+#view-db .db-foil-shared {
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+
+#view-db .db-stock-footnote {
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  padding-top: 4px;
+}
+
+#view-db .db-stock-loading {
+  padding: 12px 16px;
+}
+
+/* Anki coverage badges (restrained neutral/semantic text, no neon blocks) */
+#view-db .db-anki {
+  font: 600 0.72rem var(--mono);
+  white-space: nowrap;
+}
+#view-db .db-anki.studied { color: var(--good); }
+#view-db .db-anki.card { color: var(--accent); }
+#view-db .db-anki.on-note { color: var(--stat); }
+#view-db .db-anki.suspended { color: var(--ink-3); }
+#view-db .db-anki.elsewhere { color: var(--ink-3); }
+#view-db .db-anki.missing { color: var(--ink-3); opacity: 0.75; }
+
+/* Top Answers tally bar */
+#view-db .db-tally-bar {
+  padding: 12px 16px;
+  gap: 8px;
+}
+#view-db .db-tally-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#view-db .db-tally-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#view-db .db-tally-item {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font: 0.86rem var(--sans);
+}
+#view-db .db-tally-item:hover {
+  border-color: var(--accent);
+  background: var(--card);
+}
+#view-db .db-tally-name {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+#view-db .db-tally-stat {
+  font: 0.74rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+/* ---------- Results toolbar & Question cards ---------- */
+#view-db .db-results-host {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#view-db .db-res-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding: 4px 2px 2px;
+}
+#view-db .db-res-count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#view-db .db-res-total {
+  font: 700 0.98rem var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+#view-db .db-res-sub {
+  font-size: 0.78rem;
+}
+#view-db .db-clue-filter-pill {
+  padding: 4px 11px;
+  font-size: 0.8rem;
+}
+#view-db .db-res-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+}
+#view-db .db-sort-sel {
+  font-size: 0.84rem;
+  padding: 5px 10px;
+}
+#view-db .db-tu-first-btn {
+  padding: 5px 11px;
+  font-size: 0.82rem;
+}
+#view-db .db-hl-toggle {
+  font-size: 0.85rem;
+}
+
+#view-db .db-qlist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#view-db .db-qcard {
+  padding: 16px 18px;
+  gap: 12px;
+}
+
+#view-db .db-qmeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+#view-db .db-qmeta-left {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+#view-db .db-qmeta-set {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: 600 0.84rem var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+#view-db .db-qmeta-set:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+#view-db .db-qmeta-sep {
+  color: var(--ink-3);
+  font-size: 0.78rem;
+}
+#view-db .db-qmeta-cat {
+  font: 0.8rem var(--sans);
+  color: var(--ink-2);
+}
+#view-db .db-qmeta-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#view-db .db-kind-tag,
+#view-db .db-badge {
+  font: 600 0.72rem var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+#view-db .db-badge.is-local {
+  color: var(--accent);
+  border-color: var(--db-accent-line);
+  background: var(--db-accent-soft);
+}
+#view-db .db-badge.is-bp {
+  color: var(--good);
+  border-color: var(--good);
+}
+
+#view-db .db-save-btn {
+  padding: 5px 13px;
+  font-size: 0.82rem;
+  min-height: 30px;
+  flex-shrink: 0;
+}
+
+#view-db .db-qtext {
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+#view-db .db-star {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.86em;
+  color: var(--accent);
+  padding: 0 2px;
+}
+
+/* Search-term match highlight — warm amber/gold marker */
+#view-db .db-q-mark {
+  background: var(--db-qmark-bg);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Inline stock-clue highlight — distinct emerald/teal tint + underline, separate from blue UI and gold search matches */
+#view-db .db-sclue {
+  background: var(--db-clue-bg);
+  border-bottom: 1.5px solid var(--db-clue-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#view-db .db-sclue:hover,
+#view-db .db-sclue:focus-visible {
+  background: var(--db-clue-hover-bg);
+  border-bottom-color: var(--db-clue-line);
+}
+#view-db .db-sclue.is-focus {
+  background: var(--db-clue-focus-bg);
+  border-bottom: 2px solid var(--db-clue-line);
+}
+#view-db .db-sclue .db-q-mark {
+  background: var(--db-qmark-bg);
+  padding: 0 1px;
+}
+
+#view-db .db-ansline {
+  font-family: var(--serif);
+  font-size: 0.96rem;
+  line-height: 1.48;
+  color: var(--ink);
+  padding-top: 2px;
+}
+#view-db .db-ans-lbl {
+  font: 700 0.74rem var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  margin-right: 4px;
+}
+#view-db .db-ans-btn {
+  border: 0;
+  background: transparent;
+  padding: 1px 3px;
+  margin: -1px -3px;
+  border-radius: 4px;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+#view-db .db-ans-btn:hover {
+  background: var(--db-accent-soft);
+  color: var(--accent);
+}
+
+/* Inline Stock Clues drawer inside a question card (opens in place without scrolling) */
+#view-db .db-card-stock {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+#view-db .db-card-stock .db-stock-card {
+  background: var(--paper);
+  padding: 13px 15px;
+}
+#view-db .db-inline-loading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  padding: 6px 2px;
+}
+
+/* Bonus parts */
+#view-db .db-bonus-lead {
+  color: var(--ink-2);
+}
+#view-db .db-bonus-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+#view-db .db-bpart {
+  padding-left: 10px;
+  border-left: 2px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#view-db .db-bpart.is-hit {
+  border-left-color: var(--accent);
+}
+#view-db .db-bpart-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px 12px;
+}
+#view-db .db-bpart-val {
+  font: 600 0.76rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+#view-db .db-bpart-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#view-db .db-bpart-ans {
+  padding-left: 34px;
+}
+
+#view-db .db-intro,
+#view-db .db-empty {
+  padding: 18px 20px;
+  gap: 10px;
+}
+#view-db .db-empty.is-err .note {
+  color: var(--bad);
+}
+
+#view-db .db-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 14px 0 12px;
+  margin-top: 4px;
+}
+
+/* ---------- Sets browser ---------- */
+#view-db .db-sets-bar {
+  padding: 14px 18px;
+  gap: 10px;
+}
+#view-db .db-sets-search {
+  flex: 1 1 240px;
+  max-width: none;
+  font-size: 0.92rem;
+}
+#view-db .db-sets-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#view-db .db-sets-quick .chip {
+  padding: 4px 11px;
+  font-size: 0.82rem;
+}
+
+#view-db .db-sets-panel {
+  padding: 14px 16px;
+  gap: 10px;
+}
+#view-db .db-sets-tablewrap {
+  overflow-x: auto;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+#view-db .db-sets-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+#view-db .db-sets-tbl th {
+  text-align: left;
+  font: 600 0.72rem var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+  user-select: none;
+}
+#view-db .db-sets-tbl th.sortable {
+  cursor: pointer;
+}
+#view-db .db-sets-tbl th.sortable:hover {
+  color: var(--ink);
+}
+#view-db .db-sets-tbl th.num,
+#view-db .db-sets-tbl td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#view-db .db-sets-tbl th.right,
+#view-db .db-sets-tbl td.right {
+  text-align: right;
+}
+#view-db .db-sets-tbl td {
+  padding: 8px 8px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+#view-db .db-sets-tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+#view-db .db-sets-tbl tbody tr:hover {
+  background: var(--db-subtle-hover);
+}
+#view-db .db-set-name-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#view-db .db-set-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+#view-db .db-set-badges {
+  display: inline-flex;
+  gap: 4px;
+}
+#view-db .db-prog-badge {
+  font: 600 0.74rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--good);
+  white-space: nowrap;
+}
+#view-db .db-act-cell {
+  white-space: nowrap;
+}
+#view-db .db-act-cell .btn + .btn {
+  margin-left: 5px;
+}
+
+/* ---------- Packet Reader ---------- */
+#view-db .db-reader-bar {
+  padding: 14px 18px;
+  gap: 10px;
+}
+#view-db .db-reader-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#view-db .db-reader-title-grp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+#view-db .db-reader-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+#view-db .db-reader-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+#view-db .db-pkt-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#view-db .db-pkt-sel {
+  font-size: 0.85rem;
+  padding: 5px 9px;
+}
+#view-db .db-reader-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#view-db .db-reader-seclbl {
+  padding: 4px 2px 0;
+}
+
+/* ---------- Mobile responsive (<= 640px, iPhone 390px clean) ---------- */
+@media (max-width: 640px) {
+  #view-db .db-search-panel,
+  #view-db .db-stock-card,
+  #view-db .db-qcard,
+  #view-db .db-sets-bar,
+  #view-db .db-sets-panel,
+  #view-db .db-reader-bar {
+    padding: 12px 13px;
+  }
+
+  #view-db .db-go-btn {
+    padding: 8px 12px;
+    font-size: 0.88rem;
+  }
+  #view-db .db-mob-flt-btn {
+    display: inline-flex;
+    padding: 8px 10px;
+  }
+  #view-db .chip {
+    min-height: 32px;
+    align-items: center;
+    padding: 4px 11px;
+  }
+  #view-db .db-filter-strip {
+    display: none;
+  }
+  #view-db .db-filter-strip.is-open {
+    display: flex;
+  }
+
+  #view-db .db-cat-sel,
+  #view-db .db-set-in {
+    max-width: none;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  #view-db .db-src-toggle {
+    margin-left: 0;
+  }
+
+  #view-db .db-clue-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #view-db .db-rx-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  #view-db .db-rx-try {
+    justify-self: start;
+  }
+
+  #view-db .db-bpart-ans {
+    padding-left: 0;
+  }
+
+  /* Responsive stacked rows on mobile: Set + Diff + Read/Play always visible, zero horizontal scroll */
+  #view-db .db-sets-tbl thead {
+    display: none;
+  }
+  #view-db .db-sets-tbl,
+  #view-db .db-sets-tbl tbody {
+    display: block;
+    width: 100%;
+  }
+  #view-db .db-sets-tbl tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 8px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--rule);
+  }
+  #view-db .db-sets-tbl tbody tr:last-child {
+    border-bottom: 0;
+  }
+  #view-db .db-sets-tbl td {
+    display: block;
+    padding: 0;
+    border-bottom: 0;
+  }
+  #view-db .db-sets-tbl td.db-set-name-cell {
+    flex: 1 1 100%;
+  }
+  #view-db .db-sets-tbl td:nth-child(2),
+  #view-db .db-sets-tbl td:nth-child(4),
+  #view-db .db-sets-tbl td:nth-child(5) {
+    display: none;
+  }
+  #view-db .db-sets-tbl td.db-diff-cell {
+    flex: 0 0 auto;
+  }
+  #view-db .db-sets-tbl td.db-stat-cell {
+    flex: 1 1 auto;
+  }
+  #view-db .db-sets-tbl td.db-act-cell {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}

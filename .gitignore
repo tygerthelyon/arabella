@@ -10,3 +10,12 @@ android/local.properties
 # never commit a signing key
 *.keystore
 *.jks
+# Python
+__pycache__/
+*.py[cod]
+# local data: the QBReader mirror, your buzz/session logs, and the built stock-index shards
+qbr/data/
+data/
+drill/stock-index/
+*.sqlite
+*.zip
