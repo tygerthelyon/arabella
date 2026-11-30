@@ -1,6 +1,6 @@
 # Arabella
 
-A quizbowl practice app. It reads tournament packets to you word by word, keeps track of where you buzz, and compares your buzzes with tournament buzzpoints from [quizbowlstats.com](https://quizbowlstats.com/buzzpoints) and [quizbowlbuzzpoints.com](https://www.quizbowlbuzzpoints.com/). It also searches the [QBReader](https://www.qbreader.org/) database and lists the clues that come up most often for an answer.
+An app for practicing quizbowl. It reads tournament packs, keeps track of where you buzz, and compares your buzzes with what players at other tournaments. It keeps track of your stats, and searches the QBReader question database to identify common clues for a given answer; from there, you can quiz yourself based on the clues you missed.
 
 ![Arabella reading a tossup](docs/images/arabella-play.png)
 
