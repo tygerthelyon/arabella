@@ -1,28 +1,11 @@
 # Arabella
 
-Quizbowl practice and clue research: tossups read word by word, bonuses, buzzpoints, team comparisons, and a searchable QBReader database with recurring stock clues.
+A quizbowl practice app. Install it from [tygerthelyon.github.io/arabella](https://tygerthelyon.github.io/arabella/), or scan this:
 
-## Get it
+<img src="docs/qr.svg" alt="QR code for the install page" width="160">
 
-**→ [tygerthelyon.github.io/arabella](https://tygerthelyon.github.io/arabella/)**: open this on your phone, or scan
-the code with your phone's camera. It shows the right install for your phone.
+- **Android:** [download the APK](https://github.com/tygerthelyon/arabella/releases/latest/download/BuzzDrill.apk) and open it. Your phone may ask you to let the browser install apps.
+- **iPhone:** open [the site](https://buzzdrill.qbdrill.workers.dev/?install) in Safari, tap Share, then Add to Home Screen.
+- **Computer:** use [the site](https://buzzdrill.qbdrill.workers.dev/) in a browser, or get the desktop version from [qbcards](https://github.com/tygerthelyon/qbcards).
 
-<img src="docs/qr.svg" alt="QR code for the download page" width="160">
-
-- **Android:** [Download Arabella (APK)](https://github.com/tygerthelyon/arabella/releases/latest/download/BuzzDrill.apk),
-  open it, and allow your browser to install apps if asked.
-- **iPhone / iPad:** open [buzzdrill.qbdrill.workers.dev](https://buzzdrill.qbdrill.workers.dev/?install) in Safari,
-  tap Share, then **Add to Home Screen**. (Apple allows direct installs only from the App Store.)
-- **Computer:** just use [buzzdrill.qbdrill.workers.dev](https://buzzdrill.qbdrill.workers.dev/), or grab the
-  Windows desktop build (with local offline search and Anki integration) from [tygerthelyon/qbcards](https://github.com/tygerthelyon/qbcards).
-
-Free, and no account is needed to play. Pick a name and password only if you want to share stats with friends or back up your history.
-
-## What's here
-
-- `docs/`: the download page (GitHub Pages).
-- `android/`: the Android app. It's a Trusted Web Activity: a small shell that opens the hosted Arabella site full screen,
-  so it updates whenever the site does. `build-apk.ps1` builds it; the signing key is kept elsewhere, never in this
-  repo.
-
-The desktop edition and app source live in [tygerthelyon/qbcards](https://github.com/tygerthelyon/qbcards); the hosted copy is served by a Cloudflare Worker.
+This repo holds the install page (`docs/`) and the Android app (`android/`), which just opens the site full screen. The app's code is in qbcards.
