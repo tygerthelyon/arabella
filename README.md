@@ -32,7 +32,7 @@ python -m qbr sync                   # optional offline copy of QBReader, about 
 
 Running it locally adds offline search and, with Anki and the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on open, marks which answers and clues are already in your cards. Your buzzes are saved in `data/`.
 
-## What's where
+## Files
 
 - `drill/` and `drill_server.py`: the app
 - `qbr/`: search and stock-clue engine ([qbr/README.md](qbr/README.md), [docs/stock-clues.md](docs/stock-clues.md))
