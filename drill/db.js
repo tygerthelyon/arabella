@@ -1,10 +1,4 @@
-/* Buzz Drill Database mode:
- *  - Subtab 1: Search (QBReader live CORS + local /api/qbr/search mirror + local/private packs,
- *    user-friendly Regex validation + cheat sheet, automatic Stock Clues / Top Answers panel,
- *    optional subtle inline stock-clue highlighting, Save to Saved, Drill these results)
- *  - Subtab 2: Sets (full pack browser merging stock-index/sets.json, live set-list, local packs,
- *    play progress & buzzpoints indicators, Play in Pack Analysis, and full Packet Reader).
- */
+/* Database tab: question search and the set browser. */
 (function (global) {
   "use strict";
 

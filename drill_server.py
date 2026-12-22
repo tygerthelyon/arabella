@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""drill_server.py -- Local Buzz Drill server with multi-set support and real-time buzz logging.
+"""Local server for Arabella.
 
 Serves the drill/ folder next to this file on http://127.0.0.1:8788. Everything it plays and records, one file per set:
 
@@ -1329,8 +1329,12 @@ def _apply_win32_icon(delay=0.5):
         u32 = ctypes.windll.user32
         WNDENUMPROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
         u32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+        u32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
         u32.IsWindowVisible.argtypes = [wintypes.HWND]
-        u32.SendMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+        u32.SendMessageTimeoutW.argtypes = [
+            wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM,
+            wintypes.UINT, wintypes.UINT, ctypes.POINTER(wintypes.WPARAM),
+        ]
         u32.LoadImageW.argtypes = [wintypes.HINSTANCE, wintypes.LPCWSTR, wintypes.UINT, ctypes.c_int, ctypes.c_int, wintypes.UINT]
         u32.LoadImageW.restype = wintypes.HANDLE
         h_small = u32.LoadImageW(None, ico, 1, 32, 32, 0x0010)
@@ -1340,13 +1344,23 @@ def _apply_win32_icon(delay=0.5):
             found = []
             def cb(hwnd, _lparam):
                 if u32.IsWindowVisible(hwnd):
+                    window_class = ctypes.create_unicode_buffer(64)
+                    u32.GetClassNameW(hwnd, window_class, len(window_class))
+                    if window_class.value != "Chrome_WidgetWin_1":
+                        return True
                     buf = ctypes.create_unicode_buffer(256)
-                    u32.GetWindowTextW(hwnd, buf, 256)
-                    if "arabella" in buf.value.lower() or "buzz drill" in buf.value.lower():
+                    u32.GetWindowTextW(hwnd, buf, len(buf))
+                    if buf.value.strip().casefold() in {"arabella", "buzz drill"}:
+                        result = wintypes.WPARAM()
                         if h_small:
-                            u32.SendMessageW(hwnd, 0x0080, 0, h_small)
+                            u32.SendMessageTimeoutW(hwnd, 0x0080, 0, h_small, 0x0002, 250, ctypes.byref(result))
                         if h_big:
-                            u32.SendMessageW(hwnd, 0x0080, 1, h_big)
+                            u32.SendMessageTimeoutW(hwnd, 0x0080, 1, h_big, 0x0002, 250, ctypes.byref(result))
+                        try:
+                            from windows_taskbar import set_arabella_identity
+                            set_arabella_identity(hwnd, ico)
+                        except OSError as error:
+                            print(f"Could not set Arabella's taskbar identity: {error}", file=sys.stderr, flush=True)
                         found.append(hwnd)
                 return True
             u32.EnumWindows(WNDENUMPROC(cb), 0)

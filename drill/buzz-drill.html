@@ -2938,8 +2938,8 @@ summary { cursor: pointer; }
       };
     }
     if ($("hdr-acct")) {
-      $("hdr-acct").onclick = function () {
-        if (S.mode !== "pack") setMode("pack");
+      $("hdr-acct").onclick = async function () {
+        if (S.mode !== "pack") await setMode("pack");
         setTab("compare");
         var acct = $("acct");
         if (acct) { acct.open = true; acct.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -7120,7 +7120,13 @@ summary { cursor: pointer; }
     e.preventDefault();
     var name = $("login-name").value.trim(), pw = $("login-pw").value;
     acctMsg("");
-    passwordHash(name, pw).then(function (h) {
+    Promise.resolve().then(function () {
+      if (!name || !pw) throw new Error("Enter your name and password.");
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("Open Arabella through its launcher or secure website to sign in.");
+      }
+      return passwordHash(name, pw);
+    }).then(function (h) {
       return cloud("/api/login", { name: name, pw: h });
     }).then(function (res) {
       saveAccount(res.name, res.key);

@@ -8,6 +8,8 @@ on:
     paths:
       - drill/**
       - drill_server.py
+      - windows_taskbar.py
+      - Launch Arabella.pyw
       - build_stock_index.py
       - qbr/**
       - LICENSE
@@ -33,7 +35,7 @@ jobs:
         run: |
           Expand-Archive dist/Arabella-Windows.zip -DestinationPath "smoke test"
           $app = Resolve-Path "smoke test/Arabella"
-          & "$app/runtime/python.exe" -c "import drill_server, qbr, qbr.clues, qbr.store, sqlite3, ssl"
+          & "$app/runtime/python.exe" -c "import drill_server, windows_taskbar, qbr, qbr.clues, qbr.store, sqlite3, ssl"
           if ($LASTEXITCODE) { exit 1 }
           $server = Start-Process "$app/runtime/python.exe" -ArgumentList "drill_server.py", "--port", "8799" -WorkingDirectory $app -PassThru
           $ok = $false

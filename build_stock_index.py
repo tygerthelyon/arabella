@@ -1,12 +1,8 @@
 # -*- coding: utf-8 -*-
-"""build_stock_index.py -- Precompute the sharded StockFisher clue index for Buzz Drill Database.
+"""Build the stock clue index for the hosted site.
 
-Builds 256 static JSON shards (00.json..ff.json) plus manifest.json, sets.json, and aliases.json
-under drill/stock-index/ (gitignored; staged to Cloudflare by buzzdrill-cloud/deploy.ps1).
-
-Every answer profile comes directly from qbr.clues.profile(..., sort="spec", top=30, anki=False)
-so all audited StockFisher stat semantics (n, m, all, tied, lift, score, pos, power, where,
-same_thing, foils) remain untouched with 0.00 numeric drift.
+Writes 256 JSON shards (00.json to ff.json) plus manifest.json, sets.json and aliases.json to
+drill/stock-index/. Profiles come from qbr.clues.profile(..., sort="spec", top=30, anki=False).
 
 Usage:
     py -3.9 build_stock_index.py --dry

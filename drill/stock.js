@@ -1,7 +1,5 @@
-/* StockFisher client for Buzz Drill Database mode.
- * Pure, self-contained module: text folding / answer parsing (matching qbr/text.py),
- * FNV-1a sharded stock-index loader, local /api/qbr/profile + /api/qbr/anki-status hooks,
- * compact & full Stock Clues card renderer, and DOM-safe inline stock-clue highlighter.
+/* Stock clues for the Database tab: loads the index, draws the clue card, highlights clues in results.
+ * Text folding and answer parsing have to match qbr/text.py.
  */
 (function (global) {
   "use strict";

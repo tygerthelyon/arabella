@@ -1,20 +1,14 @@
 Arabella for Windows
-====================
 
-Python is built in. There is nothing else to install.
+Run "Start Arabella". Python is included. Keep the black window open while
+you use the app, and close it to quit.
 
-Double-click "Start Arabella".
+If Windows shows a warning, click More info, then Run anyway.
 
-Keep the black window open while you use the app. Close it to quit.
+The app checks for updates when it starts. Results are saved in the data
+folder and are not replaced.
 
-If Windows asks whether to run the file, click Run. If it says
-"Windows protected your PC", click More info, then Run anyway.
+To see which clues you already have Anki cards for, open Anki with the
+AnkiConnect add-on (code 2055492159).
 
-Each start checks for a newer version and updates itself. Your Arabella
-results stay in the data folder here and are never replaced.
-
-Anki (optional): to see which answers and stock clues are already in your
-Anki cards, open the Anki desktop app with the AnkiConnect add-on
-(Tools > Add-ons > Get Add-ons, code 2055492159, then restart Anki).
-
-Help: https://github.com/tygerthelyon/arabella
+https://github.com/tygerthelyon/arabella

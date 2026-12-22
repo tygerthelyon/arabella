@@ -1,6 +1,4 @@
-/* Arabella Database mode — scoped strictly to #view-db and .db-*
- * Inherits Arabella's "moderator's pack on a desk" tokens (--paper, --card, --ink, --rule, --accent, --serif, --sans, --mono).
- */
+/* Database tab. Colors and fonts come from buzz-drill.html. */
 :root {
   --db-clue-line: #157a55;
   --db-clue-bg: rgba(21, 122, 85, 0.14);

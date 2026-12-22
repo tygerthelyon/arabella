@@ -1,7 +1,7 @@
 {
   "name": "Arabella",
   "short_name": "Arabella",
-  "description": "Quizbowl tossup and bonus practice with buzzpoints, shared stats, and team comparisons.",
+  "description": "Quizbowl practice app.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
